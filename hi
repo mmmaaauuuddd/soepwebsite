@@ -1,605 +1,160 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Soep van de dag</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --blauw: #e0eaf8;
-      --paars: #44235f;
-    }
-    html, body {
-      margin: 0;
-      height: 100%;
-      overflow: hidden;
-      background: var(--blauw);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horst. Arts and Music Festival 6-8.05.2027</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #faeedb; }
+  img { display: block; }
 
-    /* Elk scherm (startpagina, edities) ligt over het hele venster */
-    .scherm {
-      position: fixed;
-      inset: 0;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .6s ease, visibility 0s linear .6s;
-    }
-    .scherm.actief {
-      opacity: 1;
-      visibility: visible;
-      transition: opacity .6s ease;
-    }
+  /* Bovenste stuk: startpagina, ongewijzigd */
+  .hero img { width: 100%; height: auto; }
 
-    /* ---------- Startpagina ---------- */
-    #start { background: var(--blauw); }
-    #startSvg { display: block; width: 100%; height: 100%; }
+  /* Onderste stuk */
+  .space { width: 100%; }
+  .space svg { display: block; width: 100%; height: auto; }
 
-    .titel, .label {
-      font-family: "EB Garamond", Garamond, "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      fill: var(--paars);
-      text-anchor: middle;
-    }
-    .titel { font-size: 135px; }
-    .label {
-      font-size: 100px;
-      dominant-baseline: central;
-    }
-
-    .bord {
-      cursor: pointer;
-      outline: none;
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: transform .35s cubic-bezier(.2, .8, .2, 1);
-    }
-    .bord:hover, .bord:focus-visible { transform: scale(1.035) rotate(-1.5deg); }
-    .bord.wiebel { animation: wiebel .5s ease; }
-    @keyframes wiebel {
-      0%, 100% { transform: rotate(0); }
-      25% { transform: rotate(-2.5deg); }
-      75% { transform: rotate(2.5deg); }
-    }
-
-    /* ---------- Edities ---------- */
-    #editie, #editie * { cursor: none; }
-    #soep { display: block; touch-action: none; }
-    #pollepel {
-      position: fixed;
-      left: 0;
-      top: 0;
-      pointer-events: none;
-      overflow: visible;
-      will-change: transform;
-    }
-  </style>
+  .obj { cursor: pointer; }
+  .obj .inner {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.35s ease;
+  }
+  .obj:hover .inner { transform: scale(1.08); }
+</style>
 </head>
 <body>
 
-  <!-- =============== STARTPAGINA =============== -->
-  <section id="start" class="scherm actief">
-    <svg id="startSvg" viewBox="0 0 2342 1340" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <!-- Maakt de lijnen een beetje handgetekend -->
-        <filter id="hand" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="4" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-        <filter id="handDun" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="9" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
+<header class="hero">
+  <img src="img/hero.png" alt="Horst. Arts and Music Festival, 6-8.05.2027">
+</header>
 
-        <!-- Lepels (kom met het bolletje op 0,0 en de steel naar rechts) -->
-        <g id="lepelA">
-          <path d="M58,-13 C140,-9 230,-8 296,-8 C314,-8 314,8 296,8 C230,8 140,9 58,13"/>
-          <ellipse rx="66" ry="40"/>
-          <path d="M-46,-6 C-30,-24 24,-26 46,-8"/>
-        </g>
-        <g id="lepelB">
-          <path d="M60,-6 L180,-8 M60,6 L180,8"/>
-          <path d="M178,-10 C230,-20 292,-20 308,-4 C314,0 314,0 308,4 C292,20 230,20 178,10 Z" fill="#3b2a5a"/>
-          <ellipse rx="66" ry="40"/>
-          <path d="M-46,-6 C-30,-24 24,-26 46,-8"/>
-        </g>
-        <g id="lepelC">
-          <path d="M58,-10 C120,-9 190,-10 232,-12 C252,-24 278,-22 272,-8 C264,-2 286,2 292,-6 C306,-14 320,0 306,10 C296,20 270,18 262,8 C250,11 240,12 232,12 C190,10 120,9 58,10"/>
-          <circle cx="286" cy="2" r="5"/>
-          <ellipse rx="64" ry="40"/>
-          <ellipse cx="-4" rx="44" ry="22"/>
-        </g>
+<section class="space">
+  <svg id="scene" viewBox="0 0 1283 725" aria-label="Bewegende vormen">
+    <image href="img/orbits-bg.png" x="0" y="0" width="1283" height="725"/>
+    <g id="debug"></g>
+    <g id="objects"></g>
+  </svg>
+</section>
 
-        <!-- Gerimpelde oortjes van editie 2 -->
-        <path id="rimpel" d="M1125,455 Q1098,442 1085,455 Q1096,463 1082,472 Q1098,478 1084,490 Q1100,496 1086,508 Q1112,522 1128,505 Z"/>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
 
-        <!-- Stippen op het bord van editie 3 -->
-        <g id="stip">
-          <circle cx="-9" cy="0" r="5"/><circle cx="9" cy="0" r="5"/>
-          <circle cx="0" cy="-9" r="5"/><circle cx="0" cy="9" r="5"/>
-        </g>
-      </defs>
+  // Banen (ellipsen) in ontwerpcoördinaten van het onderste stuk (1283 x 725)
+  // Staan ze niet precies op jouw lijnen? Open de pagina met #debug achter de url
+  // en pas cx, cy, rx, ry en rot aan tot de rode lijnen over de jouwe liggen.
+  var orbits = {
+    o1: { cx: 683, cy: 320, rx: 400, ry: 215, rot: 25 },
+    o2: { cx: 870, cy: 420, rx: 380, ry: 230, rot: -15 },
+    o3: { cx: 410, cy: 420, rx: 380, ry: 250, rot: -35 }
+  };
 
-      <!-- Titel -->
-      <text class="titel" x="1228" y="150">Soep van de dag</text>
+  // Objecten: bestand, grootte, huidige middelpunt in jouw ontwerp, baan en snelheid
+  // speed = radialen per seconde (heel traag). Negatief = andere richting.
+  var items = [
+    { src: "img/cross.png",       w: 115, h: 120, x: 555,  y: 90,  orbit: "o1", speed: 0.030 },
+    { src: "img/torus.png",       w: 143, h: 88,  x: 1034, y: 151, orbit: "o2", speed: 0.025 },
+    { src: "img/sphere-left.png", w: 156, h: 156, x: 165,  y: 330, orbit: "o3", speed: 0.022 },
+    { src: "img/sphere-gold.png", w: 123, h: 123, x: 761,  y: 540, orbit: "o1", speed: 0.030 },
+    { src: "img/square-pink.png", w: 93,  h: 96,  x: 1149, y: 480, orbit: "o2", speed: 0.025 },
+    { src: "img/square-blur.png", w: 133, h: 133, x: 390,  y: 633, orbit: "o3", speed: 0.022 }
+  ];
 
-      <!-- Lepels -->
-      <g filter="url(#handDun)" fill="#e0eaf8" stroke="#44235f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-        <use href="#lepelA" transform="translate(775 485) rotate(-46) scale(.86)"/>
-        <use href="#lepelB" transform="translate(1722 458) rotate(-86) scale(.8)"/>
-        <use href="#lepelC" transform="translate(540 1095) rotate(156) scale(.78)"/>
-        <use href="#lepelC" transform="translate(1237 945) rotate(103) scale(.92)"/>
-        <use href="#lepelA" transform="translate(1895 785) rotate(22) scale(.9)"/>
-      </g>
+  function rad(d) { return d * Math.PI / 180; }
 
-      <!-- Editie 1: bord met twee handvatten -->
-      <g class="bord" data-editie="1" tabindex="0" role="link" aria-label="Editie 1">
-        <g filter="url(#hand)" fill="#e0eaf8" stroke="#44235f" stroke-width="9" stroke-linejoin="round">
-          <ellipse cx="258" cy="458" rx="46" ry="38" transform="rotate(-20 258 458)"/>
-          <ellipse cx="258" cy="458" rx="22" ry="17" transform="rotate(-20 258 458)"/>
-          <ellipse cx="668" cy="250" rx="38" ry="48" transform="rotate(-25 668 250)"/>
-          <ellipse cx="668" cy="250" rx="16" ry="24" transform="rotate(-25 668 250)"/>
-          <ellipse cx="455" cy="362" rx="222" ry="212"/>
-          <ellipse cx="470" cy="352" rx="178" ry="170" transform="rotate(-10 470 352)"/>
-        </g>
-        <text class="label" x="478" y="345" transform="rotate(-20 478 345)">Editie 1</text>
-      </g>
+  function pointOn(o, t) {
+    var r = rad(o.rot), x0 = o.rx * Math.cos(t), y0 = o.ry * Math.sin(t);
+    return {
+      x: o.cx + x0 * Math.cos(r) - y0 * Math.sin(r),
+      y: o.cy + x0 * Math.sin(r) + y0 * Math.cos(r)
+    };
+  }
 
-      <!-- Editie 2: bord met gerimpelde oortjes -->
-      <g class="bord" data-editie="2" tabindex="0" role="link" aria-label="Editie 2">
-        <g filter="url(#hand)" fill="#e0eaf8" stroke="#44235f" stroke-width="9" stroke-linejoin="round">
-          <g transform="rotate(22 1310 480)">
-            <use href="#rimpel"/>
-            <use href="#rimpel" transform="rotate(180 1310 480)"/>
-            <ellipse cx="1310" cy="480" rx="200" ry="165"/>
-            <ellipse cx="1312" cy="484" rx="172" ry="136"/>
-          </g>
-        </g>
-        <text class="label" x="1320" y="470" transform="rotate(25 1320 470)">Editie 2</text>
-      </g>
+  // Hoek op de baan die het dichtst bij de ontwerppositie ligt
+  function angleFor(o, x, y) {
+    var r = rad(o.rot), dx = x - o.cx, dy = y - o.cy;
+    var xr = dx * Math.cos(r) + dy * Math.sin(r);
+    var yr = -dx * Math.sin(r) + dy * Math.cos(r);
+    return Math.atan2(yr / o.ry, xr / o.rx);
+  }
 
-      <!-- Editie 3: bord met stippen -->
-      <g class="bord" data-editie="3" tabindex="0" role="link" aria-label="Editie 3">
-        <g filter="url(#hand)" fill="#e0eaf8" stroke="#44235f" stroke-width="9" stroke-linejoin="round">
-          <ellipse cx="2020" cy="408" rx="218" ry="228"/>
-          <ellipse cx="2018" cy="412" rx="172" ry="178"/>
-        </g>
-        <g fill="#2a1048">
-          <use href="#stip" x="1985" y="215"/>
-          <use href="#stip" x="2130" y="242"/>
-          <use href="#stip" x="1878" y="280"/>
-          <use href="#stip" x="2205" y="410"/>
-          <use href="#stip" x="1822" y="412"/>
-          <use href="#stip" x="2140" y="548"/>
-          <use href="#stip" x="1898" y="565"/>
-          <use href="#stip" x="2020" y="603"/>
-        </g>
-        <text class="label" x="2012" y="392" transform="rotate(-10 2012 392)">Editie 3</text>
-      </g>
+  var layer = document.getElementById("objects");
 
-      <!-- Editie 4: dikke ring -->
-      <g class="bord" data-editie="4" tabindex="0" role="link" aria-label="Editie 4">
-        <g filter="url(#hand)">
-          <ellipse cx="322" cy="868" rx="188" ry="162" fill="#e0eaf8" stroke="#2a1048" stroke-width="44"/>
-        </g>
-        <text class="label" x="310" y="858" transform="rotate(25 310 858)">Editie 4</text>
-      </g>
+  items.forEach(function (it) {
+    var o = orbits[it.orbit];
+    it.t = angleFor(o, it.x, it.y);
+    var start = pointOn(o, it.t);
+    // Verschil tussen jouw ontwerppositie en de baan: blijft constant,
+    // zodat elk object bij het laden exact op jouw positie staat.
+    it.offX = it.x - start.x;
+    it.offY = it.y - start.y;
 
-      <!-- Editie 5: bord met sierrand -->
-      <g class="bord" data-editie="5" tabindex="0" role="link" aria-label="Editie 5">
-        <g filter="url(#hand)" fill="#e0eaf8" stroke="#44235f" stroke-width="9" stroke-linejoin="round">
-          <ellipse cx="855" cy="1015" rx="205" ry="215" transform="rotate(4 855 1015)"/>
-          <ellipse cx="858" cy="1012" rx="172" ry="180"/>
-        </g>
-        <g fill="none" stroke="#2a1048" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 16">
-          <path d="M722,875 A188,198 0 0 1 806,824"/>
-          <path d="M904,824 A188,198 0 0 1 999,888"/>
-          <path d="M673,1066 A188,198 0 0 1 673,964"/>
-          <path d="M1032,947 A188,198 0 0 1 1037,1066"/>
-          <path d="M791,1201 A188,198 0 0 1 701,1129"/>
-          <path d="M1009,1129 A188,198 0 0 1 904,1206"/>
-        </g>
-        <text class="label" x="862" y="1005" transform="rotate(-2 862 1005)">Editie 5</text>
-      </g>
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "obj");
+    var inner = document.createElementNS(NS, "g");
+    inner.setAttribute("class", "inner");
+    var img = document.createElementNS(NS, "image");
+    img.setAttribute("href", it.src);
+    img.setAttribute("x", -it.w / 2);
+    img.setAttribute("y", -it.h / 2);
+    img.setAttribute("width", it.w);
+    img.setAttribute("height", it.h);
+    inner.appendChild(img);
+    g.appendChild(inner);
+    layer.appendChild(g);
+    it.el = g;
 
-      <!-- Editie 6: soepterrine met knop en voet -->
-      <g class="bord" data-editie="6" tabindex="0" role="link" aria-label="Editie 6">
-        <g filter="url(#hand)" fill="#e0eaf8" stroke="#44235f" stroke-width="9" stroke-linejoin="round">
-          <path d="M1518,745 C1518,715 1530,712 1560,712 C1600,712 1625,715 1625,745 C1625,765 1605,768 1600,782 L1550,782 C1548,768 1518,765 1518,745 Z"/>
-          <path d="M1545,1185 C1548,1165 1560,1158 1578,1155 L1618,1155 C1632,1158 1645,1168 1650,1185 C1650,1205 1545,1205 1545,1185 Z"/>
-          <ellipse cx="1570" cy="975" rx="195" ry="215"/>
-          <ellipse cx="1555" cy="985" rx="160" ry="165"/>
-        </g>
-        <text class="label" x="1522" y="975" transform="rotate(-12 1522 975)">Editie 6</text>
-      </g>
+    // Hover: alles stopt
+    g.addEventListener("mouseenter", function () { paused = true; });
+    g.addEventListener("mouseleave", function () { paused = false; });
+    g.addEventListener("touchstart", function () { paused = true; }, { passive: true });
+    g.addEventListener("touchend", function () { paused = false; });
+  });
 
-      <!-- Editie 7: ovaal bord -->
-      <g class="bord" data-editie="7" tabindex="0" role="link" aria-label="Editie 7">
-        <g filter="url(#hand)" fill="#e0eaf8" stroke="#44235f" stroke-width="9" stroke-linejoin="round">
-          <ellipse cx="2025" cy="1125" rx="268" ry="165" transform="rotate(-4 2025 1125)"/>
-          <ellipse cx="2020" cy="1118" rx="190" ry="102"/>
-        </g>
-        <text class="label" x="2025" y="1115" transform="rotate(-4 2025 1115)">Editie 7</text>
-      </g>
-    </svg>
-  </section>
+  // Debugmodus: toon de banen in rood (url + #debug)
+  if (location.hash === "#debug") {
+    var dbg = document.getElementById("debug");
+    Object.keys(orbits).forEach(function (k) {
+      var o = orbits[k];
+      var e = document.createElementNS(NS, "ellipse");
+      e.setAttribute("cx", o.cx); e.setAttribute("cy", o.cy);
+      e.setAttribute("rx", o.rx); e.setAttribute("ry", o.ry);
+      e.setAttribute("transform", "rotate(" + o.rot + " " + o.cx + " " + o.cy + ")");
+      e.setAttribute("fill", "none");
+      e.setAttribute("stroke", "red");
+      e.setAttribute("stroke-width", "2");
+      dbg.appendChild(e);
+    });
+  }
 
-  <!-- =============== EDITIE-PAGINA =============== -->
-  <section id="editie" class="scherm">
-    <canvas id="soep"></canvas>
+  var paused = false;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var last = performance.now();
 
-    <!-- De pollepel: dit is de cursor. Het midden van de kom zit op de muis. -->
-    <svg id="pollepel" viewBox="-660 -590 820 730" xmlns="http://www.w3.org/2000/svg">
-      <g transform="rotate(41.6)" fill="none" stroke="#3a2a4c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M-118,-16 L-498,-22 M-118,16 L-498,22"/>
-        <rect x="-702" y="-30" width="206" height="60" rx="16"/>
-        <path d="M-650,-12 L-548,-12 M-650,12 L-548,12" stroke-width="4"/>
-        <circle cx="-742" cy="0" r="32"/>
-        <g transform="rotate(-30)">
-          <ellipse cx="0" cy="0" rx="132" ry="98"/>
-          <path d="M-92,-20 C-70,-66 66,-70 98,-18"/>
-          <path d="M-12,-8 L32,-30 M-34,-14 L18,-26 M-6,2 L40,-14" stroke="#2a1840" stroke-width="10"/>
-        </g>
-      </g>
-    </svg>
-  </section>
+  function render() {
+    items.forEach(function (it) {
+      var p = pointOn(orbits[it.orbit], it.t);
+      it.el.setAttribute("transform",
+        "translate(" + (p.x + it.offX).toFixed(2) + " " + (p.y + it.offY).toFixed(2) + ")");
+    });
+  }
 
-  <script>
-    (function () {
-      var FONT = '"EB Garamond", Garamond, "Cormorant Garamond", Georgia, serif';
+  function tick(now) {
+    var dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    if (!paused && !reduce) {
+      items.forEach(function (it) { it.t += it.speed * dt; });
+    }
+    render();
+    requestAnimationFrame(tick);
+  }
 
-      /* =====================================================
-         EDITIES: hier komen de volgende edities bij.
-         Coördinaten (x, y, grootte) staan in de maat van je
-         ontwerp (breedte x hoogte) en schalen mee met het scherm.
-         ===================================================== */
-      var EDITIES = {
-        1: {
-          achtergrond: "#f3e1e8",
-          tekstkleur: "#3e1320",
-          breedte: 2315,
-          hoogte: 1344,
-          tekst: [
-            { tekst: "Paprika", x: 240, y: 610, grootte: 560 },
-            { tekst: "Soep", x: 975, y: 1030, grootte: 560 }
-          ],
-          rust: { x: 740, y: 1175 } // waar de pollepel ligt voor je beweegt
-        }
-        // 2: { ... }, 3: { ... }, enzovoort
-      };
-
-      // Instellingen voor het roeren
-      var LEVEN = 4.5;        // zoveel seconden duurt het voor het roeren is bijgekomen
-      var AFSTAND = 26;       // om de zoveel pixels wordt er een roerpunt gezet
-      var KRACHT = 0.5;       // hoe sterk de letters met de pollepel meegesleurd worden
-      var LADEL_SCHAAL = 0.7; // grootte van de pollepel
-
-      var start = document.getElementById("start");
-      var editie = document.getElementById("editie");
-      var canvas = document.getElementById("soep");
-      var pollepel = document.getElementById("pollepel");
-
-      var gl = canvas.getContext("webgl", { alpha: false, antialias: false });
-      var ctx2d = gl ? null : canvas.getContext("2d");
-
-      var N = 64, prog = null, U = {}, tex = null, data = null;
-      var W = 0, H = 0, dpr = 1, s = 1, ox = 0, oy = 0;
-      var huidige = null;
-      var actief = false;
-
-      var muis = { x: 0, y: 0, klaar: false };
-      var laatste = { x: 0, y: 0 };
-      var acc = { x: 0, y: 0 };
-      var spoor = [];
-      var laatsteBeweging = 0;
-
-      function hex(h) {
-        var n = parseInt(h.slice(1), 16);
-        return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-      }
-
-      /* ---------- WebGL ---------- */
-      function bouwShader() {
-        var max = gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS);
-        N = Math.max(16, Math.min(64, max - 12));
-        data = new Float32Array(N * 4);
-
-        var VERT = "attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }";
-        var FRAG = [
-          "#ifdef GL_FRAGMENT_PRECISION_HIGH",
-          "precision highp float;",
-          "#else",
-          "precision mediump float;",
-          "#endif",
-          "uniform sampler2D uTex;",
-          "uniform vec2 uRes;",
-          "uniform float uDpr;",
-          "uniform float uSigma;",
-          "uniform vec3 uBg;",
-          "uniform vec3 uFg;",
-          "uniform vec4 uS[" + N + "];",
-          "void main(){",
-          "  vec2 pos = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;",
-          "  vec2 move = vec2(0.0);",
-          "  float k = 1.0 / (2.0 * uSigma * uSigma);",
-          "  for (int i = 0; i < " + N + "; i++) {",
-          "    vec4 sp = uS[i];",
-          "    vec2 v = pos - sp.xy;",
-          "    move += sp.zw * exp(-dot(v, v) * k);",
-          "  }",
-          "  float m = length(move);",
-          "  if (m > 260.0) move *= 260.0 / m;",
-          "  float a = texture2D(uTex, (pos - move) * uDpr / uRes).a;",
-          "  gl_FragColor = vec4(mix(uBg, uFg, a), 1.0);",
-          "}"
-        ].join("\n");
-
-        function shader(type, src) {
-          var sh = gl.createShader(type);
-          gl.shaderSource(sh, src);
-          gl.compileShader(sh);
-          return sh;
-        }
-        prog = gl.createProgram();
-        gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
-        gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
-        gl.linkProgram(prog);
-        gl.useProgram(prog);
-
-        var buf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-        var aPos = gl.getAttribLocation(prog, "aPos");
-        gl.enableVertexAttribArray(aPos);
-        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-        ["uTex", "uRes", "uDpr", "uSigma", "uBg", "uFg", "uS"].forEach(function (n) {
-          U[n] = gl.getUniformLocation(prog, n);
-        });
-      }
-
-      /* ---------- Afmetingen ---------- */
-      function maat() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = window.innerWidth;
-        H = window.innerHeight;
-        canvas.width = Math.round(W * dpr);
-        canvas.height = Math.round(H * dpr);
-        canvas.style.width = W + "px";
-        canvas.style.height = H + "px";
-        if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
-
-        if (huidige) {
-          s = Math.min(W / huidige.breedte, H / huidige.hoogte);
-          ox = (W - huidige.breedte * s) / 2;
-          oy = (H - huidige.hoogte * s) / 2;
-        }
-      }
-
-      function maakTekstCanvas() {
-        var c = document.createElement("canvas");
-        c.width = Math.round(W * dpr);
-        c.height = Math.round(H * dpr);
-        var g = c.getContext("2d");
-        g.setTransform(dpr, 0, 0, dpr, 0, 0);
-        g.fillStyle = "#000";
-        g.textAlign = "left";
-        g.textBaseline = "alphabetic";
-        huidige.tekst.forEach(function (r) {
-          g.font = "italic 500 " + (r.grootte * s) + "px " + FONT;
-          g.fillText(r.tekst, ox + r.x * s, oy + r.y * s);
-        });
-        return c;
-      }
-
-      function maakTextuur() {
-        var c = maakTekstCanvas();
-        if (!gl) {
-          ctx2d.setTransform(1, 0, 0, 1, 0, 0);
-          ctx2d.fillStyle = huidige.achtergrond;
-          ctx2d.fillRect(0, 0, canvas.width, canvas.height);
-          ctx2d.save();
-          ctx2d.globalCompositeOperation = "source-over";
-          var tmp = document.createElement("canvas");
-          tmp.width = c.width;
-          tmp.height = c.height;
-          var tg = tmp.getContext("2d");
-          tg.drawImage(c, 0, 0);
-          tg.globalCompositeOperation = "source-in";
-          tg.fillStyle = huidige.tekstkleur;
-          tg.fillRect(0, 0, tmp.width, tmp.height);
-          ctx2d.drawImage(tmp, 0, 0);
-          ctx2d.restore();
-          return;
-        }
-        if (tex) gl.deleteTexture(tex);
-        tex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      }
-
-      /* ---------- Pollepel ---------- */
-      function plaatsPollepel() {
-        var k = s * LADEL_SCHAAL;
-        pollepel.style.width = (820 * k) + "px";
-        pollepel.style.height = (730 * k) + "px";
-        pollepel.style.transform = "translate(" + (muis.x - 660 * k) + "px," + (muis.y - 590 * k) + "px)";
-      }
-
-      function zetOpRust() {
-        muis.x = ox + huidige.rust.x * s;
-        muis.y = oy + huidige.rust.y * s;
-        muis.klaar = false;
-        laatste.x = muis.x;
-        laatste.y = muis.y;
-        acc.x = 0;
-        acc.y = 0;
-        spoor.length = 0;
-        plaatsPollepel();
-      }
-
-      /* ---------- Roeren ---------- */
-      function commit(nu) {
-        var l = Math.hypot(acc.x, acc.y);
-        var f = l > 220 ? 220 / l : 1;
-        spoor.push({ x: muis.x, y: muis.y, dx: acc.x * f * KRACHT, dy: acc.y * f * KRACHT, t: nu });
-        if (spoor.length > N) spoor.shift();
-        acc.x = 0;
-        acc.y = 0;
-        laatste.x = muis.x;
-        laatste.y = muis.y;
-      }
-
-      function beweeg(e) {
-        if (!actief) return;
-        var nu = performance.now() / 1000;
-        if (!muis.klaar) {
-          muis.x = e.clientX;
-          muis.y = e.clientY;
-          laatste.x = muis.x;
-          laatste.y = muis.y;
-          muis.klaar = true;
-        }
-        acc.x += e.clientX - muis.x;
-        acc.y += e.clientY - muis.y;
-        muis.x = e.clientX;
-        muis.y = e.clientY;
-        laatsteBeweging = nu;
-        if (Math.hypot(muis.x - laatste.x, muis.y - laatste.y) >= AFSTAND) commit(nu);
-        plaatsPollepel();
-      }
-
-      function frame(ts) {
-        if (!actief) return;
-        var nu = ts / 1000;
-
-        if ((acc.x || acc.y) && nu - laatsteBeweging > 0.1) commit(nu);
-
-        if (gl) {
-          data.fill(0);
-          var n = 0;
-          if (acc.x || acc.y) {
-            data[0] = muis.x;
-            data[1] = muis.y;
-            data[2] = acc.x * KRACHT;
-            data[3] = acc.y * KRACHT;
-            n = 1;
-          }
-          for (var i = spoor.length - 1; i >= 0 && n < N; i--) {
-            var p = spoor[i];
-            var l = 1 - (nu - p.t) / LEVEN;
-            if (l <= 0) { spoor.splice(0, i + 1); break; }
-            var w = l * l;
-            data[n * 4] = p.x;
-            data[n * 4 + 1] = p.y;
-            data[n * 4 + 2] = p.dx * w;
-            data[n * 4 + 3] = p.dy * w;
-            n++;
-          }
-
-          var bg = hex(huidige.achtergrond);
-          var fg = hex(huidige.tekstkleur);
-          gl.bindTexture(gl.TEXTURE_2D, tex);
-          gl.uniform1i(U.uTex, 0);
-          gl.uniform2f(U.uRes, canvas.width, canvas.height);
-          gl.uniform1f(U.uDpr, dpr);
-          gl.uniform1f(U.uSigma, Math.max(45, Math.min(W, H) * 0.075));
-          gl.uniform3f(U.uBg, bg[0], bg[1], bg[2]);
-          gl.uniform3f(U.uFg, fg[0], fg[1], fg[2]);
-          gl.uniform4fv(U.uS, data);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        }
-        requestAnimationFrame(frame);
-      }
-
-      /* ---------- Schermen ---------- */
-      var fontsKlaar = Promise.race([
-        (document.fonts && document.fonts.load('italic 500 100px "EB Garamond"').catch(function () {})) || Promise.resolve(),
-        new Promise(function (r) { setTimeout(r, 2500); })
-      ]);
-
-      function openStart() {
-        actief = false;
-        editie.classList.remove("actief");
-        start.classList.add("actief");
-      }
-
-      function openEditie(nr) {
-        huidige = EDITIES[nr];
-        if (gl && !prog) bouwShader();
-        editie.style.background = huidige.achtergrond;
-        maat();
-        maakTextuur();
-        zetOpRust();
-        start.classList.remove("actief");
-        editie.classList.add("actief");
-        if (!actief) {
-          actief = true;
-          requestAnimationFrame(frame);
-        }
-      }
-
-      function route() {
-        var m = /^#editie-(\d+)$/.exec(location.hash);
-        var nr = m ? Number(m[1]) : 0;
-        if (nr && EDITIES[nr]) {
-          fontsKlaar.then(function () {
-            if (location.hash === "#editie-" + nr) openEditie(nr);
-          });
-        } else {
-          openStart();
-        }
-      }
-
-      /* ---------- Klikken op de borden ---------- */
-      function wiebel(b) {
-        b.classList.remove("wiebel");
-        void b.getBoundingClientRect();
-        b.classList.add("wiebel");
-        b.addEventListener("animationend", function () { b.classList.remove("wiebel"); }, { once: true });
-      }
-
-      document.querySelectorAll(".bord").forEach(function (b) {
-        var nr = b.getAttribute("data-editie");
-        function ga() {
-          if (EDITIES[nr]) location.hash = "editie-" + nr;
-          else wiebel(b); // deze editie bestaat nog niet
-        }
-        b.addEventListener("click", ga);
-        b.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ga(); }
-        });
-      });
-
-      window.addEventListener("pointermove", beweeg);
-      window.addEventListener("pointerdown", beweeg);
-      window.addEventListener("hashchange", route);
-      window.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && location.hash) location.hash = "";
-      });
-
-      var resizeTimer;
-      window.addEventListener("resize", function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-          if (!actief || !huidige) return;
-          var wasKlaar = muis.klaar;
-          maat();
-          maakTextuur();
-          if (!wasKlaar) zetOpRust();
-          else plaatsPollepel();
-        }, 150);
-      });
-
-      route();
-    })();
-  </script>
+  render();
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
